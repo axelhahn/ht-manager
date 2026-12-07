@@ -1,13 +1,14 @@
 #!/bin/php 
 <?php
 
-chdir(__DIR__);
-global $FOLDER; $FOLDER=dirname(__DIR__);
-global $_VERSION; $_VERSION="0.6";
+global $_VERSION; $_VERSION="0.7";
+global $FOLDER; $FOLDER=getcwd();
 
 // ----------------------------------------------------------------------
 // MAIN
 // ----------------------------------------------------------------------
+
+chdir(__DIR__);
 
 // ---MARK---INCLUDE-CHECKS---START---
 require_once '../vendor/ahcli/cli.class.php';
@@ -322,7 +323,7 @@ function actionUserSetPassword(){
 function actionGroupAdd(){
     global $oHtgroup, $oCli, $bDebugActions;
     h2("Add group", "Add a new group in ".basename($oHtgroup->getFile()));
-    $sGroup=_selectGroup(false, "New Group", true);
+    $sGroup=_selectGroup(false, "New group", true);
     if ($sGroup) {
         if(!$oHtgroup->exists($sGroup)){
             
@@ -492,7 +493,7 @@ function actionVerify(){
 
 function actionSetFolder(){
     global $oCli, $FOLDER;
-    h2("Set a new folder", "Define another folder to work with - or ose --folder param");
+    h2("Set a new folder", "Define another folder to work with - or use --folder param");
     $newfolder=$oCli->_cliInput("Folder : ", "");
     if($newfolder){
         if(is_dir($newfolder)){
